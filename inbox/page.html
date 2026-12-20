@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Draftdesk · Reply review</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg aria-hidden="true" width="28" height="25" viewBox="0 0 28 25" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 5h20v15H2zM2 5l10 8 10-8M7 1h19v15"/></svg>Draftdesk</div>
+  <span>Sample inbox · Local only</span>
+  <a href="https://github.com/mekala27-45/draftdesk">TypeScript ↗</a>
+</header>
+<main>
+  <aside>
+    <div class="line"><h2>Inbox</h2><span>3 threads</span></div>
+    <nav aria-label="Sample threads" id="inbox"></nav>
+    <p>Each thread keeps its own draft until refresh. This demo has no mail connection.</p>
+  </aside>
+  <article>
+    <div class="line"><h1 id="subject"></h1><span id="intent"></span></div>
+    <div class="sender" id="sender"></div>
+    <section id="source" aria-label="Original message"></section>
+    <div id="citations" aria-label="Jump to a source line"></div>
+    <section class="editor" aria-label="Reply editor">
+      <div class="line"><label for="draft" id="recipient"></label>
+        <label>Tone <select id="tone"><option value="friendly">Friendly</option><option value="formal">Formal</option><option value="concise">Concise</option><option value="firm">Firm</option></select></label></div>
+      <textarea rows="9" id="draft" maxlength="4000" spellcheck="false" autocomplete="off"></textarea>
+      <div class="line"><button id="restore">Restore draft</button><button id="queue" class="solid">Queue for review →</button></div>
+    </section>
+    <div class="try"><span>Test a guard</span><button id="inject">Add a wrong amount</button><button id="private">Insert another thread’s name</button></div>
+    <small>Changing tone or restoring the draft replaces edits. Each change clears approval.</small>
+  </article>
+  <section id="review" aria-label="Reply review" tabindex="-1">
+    <div class="line"><h2>Review</h2><span id="state"></span></div>
+    <div id="checks" role="status"></div>
+    <p>Checks cover recognizable amounts, dates, codes and private markers. Read the wording and promises yourself.</p>
+    <form id="sign">
+      <label for="name">Reviewer name</label>
+      <input id="name" autocomplete="off" maxlength="60" required placeholder="Enter a name">
+      <button id="approve" class="solid">Approve reply</button>
+    </form>
+    <button id="prepare">Prepare payload</button>
+    <p id="notice" role="status"></p>
+    <pre id="payload" hidden></pre>
+    <h3>Activity</h3>
+    <ol id="events"></ol>
+    <details>
+      <summary>How the checks work</summary>
+      <p>The TypeScript parser, intent rules and queue run locally. Select an underlined line reference to trace a request. A reviewer name records a demo decision only.</p>
+      <p>The CLI evaluation uses 18 synthetic threads. Its recorded intent accuracy, draft claim support and approval gate rate are each 1.000, with zero leakage hits. These figures cover the fixtures only.</p>
+      <a href="https://github.com/mekala27-45/draftdesk#evaluation">See evaluation details ↗</a>
+    </details>
+  </section>
+</main>
+<script>/* APP */</script>
+</body>
+</html>

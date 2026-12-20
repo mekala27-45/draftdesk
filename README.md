@@ -6,6 +6,22 @@ Live demo: https://mekala27-45.github.io/draftdesk/
 
 The core is deterministic and offline. A model adapter interface is included for a future drafting backend, and every adapter draft must pass citation, fact, and leakage validation before it can enter the queue. Nothing is sent by this project. Approval prepares a payload only.
 
+## Try the inbox
+
+Open the [practice inbox](https://mekala27-45.github.io/draftdesk/) and
+choose the amount citation. Change the quote to $4 and check whether the
+reply can enter review. Restore the draft, queue it and enter a reviewer
+name. Preparing a payload shows the approved text locally, once.
+
+The browser uses the CLI parser, classifier, draft generator and approval
+queue. After manual edits it checks structured markers and cross-thread
+leakage. Original claim records apply only to the original wording.
+Reviewers still need to verify meaning, promises and omissions. Each thread
+keeps its current draft in memory. Refreshing the page clears this state.
+
+Rebuild the offline HTML with `node inbox/build.mjs` after changing the
+TypeScript modules or inbox files. Verify with `node inbox/build.mjs --check`.
+
 ## Run
 
 ```bash
