@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>draftdesk live demo</title>
+<title>DraftDesk | Practice inbox</title>
 <meta name="description" content="Inbox assistant demo with cited thread summaries, tone aware drafts, fact checks, and a named approval queue.">
 <style>
 :root{
@@ -82,50 +82,62 @@ footer{padding:30px 20px 44px;text-align:center;color:var(--muted)}
 @media(max-width:820px){.stats,.steps{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:42px}}
 @media(max-width:520px){.stats,.steps{grid-template-columns:1fr}.card{padding:19px}h1{font-size:2.7rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.mailbar{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap;padding:15px 3vw;background:#152f62;color:white}
+.mailbar h1{font:700 24px system-ui;margin:0;letter-spacing:-1px}
+.mailbar span{opacity:.9;font-size:14px}
+.mailbar a{color:white;font-weight:600}
+main.wrap{display:grid;grid-template-columns:218px minmax(0,1fr) minmax(0,1.15fr);max-width:1570px;gap:0;padding:0}
+body{background:#eef3f9;overflow-wrap:anywhere}
+main .grid{display:contents}
+main .card{padding:24px;min-width:0;border-radius:0;box-shadow:none;transition:none}
+main .card:hover{transform:none;box-shadow:none}
+main .card:first-child[aria-labelledby=pick]{background:#e6edf7;padding:25px 12px}
+#pick{display:flex;align-items:center;justify-content:space-between;padding:0 6px}
+#pick small{font:600 14px system-ui;color:#225cb3}
+.card[aria-labelledby=pick] p{font-size:13px;padding:0 6px}
+.presets{display:grid;grid-template-columns:100%;gap:3px}
+.presets .chip{border:0;border-left:4px solid transparent;box-shadow:none;background:transparent;color:#33517b;text-align:left;white-space:normal;padding:14px;border-radius:0;display:block;font-size:14px;font-weight:400}
+.presets .chip strong{display:block;color:#162b4d;font-size:16px;margin-bottom:5px}
+.presets .chip[aria-pressed=true]{background:white;border-color:#1a64c8;color:#214788;box-shadow:none}
+.tones{gap:4px;display:flex;flex-wrap:wrap;margin:12px 0}
+.tones .chip{font-size:13px;padding:7px 10px;border-radius:6px}
+.tones .chip[aria-pressed=true],main button.primary{background:#195bb4;color:white;box-shadow:none}
+main .kicker{display:none}
+main textarea{min-height:205px;background:#fffcf5;border-radius:5px}
+main .intent,main .check,main .thread,main .queueitem{border-radius:6px}
+main .card[aria-labelledby=queue-h]{grid-column:2/-1;margin:0!important}
+main .method{grid-column:1/-1;background:white;padding:16px 24px}
+main .method summary{cursor:pointer;color:#19488d;font-weight:bold}
+.method .stats{margin:14px 0 0;gap:8px}
+.method .stat{border-radius:5px;box-shadow:none}
+main .row>*{min-width:0!important;max-width:100%}
+main button{white-space:normal;overflow-wrap:anywhere}
+#payload{white-space:pre-wrap;word-break:break-word;padding:15px;background:white;border-left:4px solid #187753;color:#193956}
+@media(max-width:1020px){main.wrap{grid-template-columns:repeat(2,minmax(0,1fr))}main .card[aria-labelledby=pick],main .card[aria-labelledby=queue-h]{grid-column:1/-1}.presets{grid-template-columns:repeat(3,minmax(0,1fr))}.presets .chip{padding:9px;font-size:13px}.presets .chip strong{font-size:14px}}
+@media(max-width:720px){main.wrap{display:block}main .card{padding:16px}.mailbar{gap:9px}.mailbar span{order:3;width:100%}.mailbar a{font-size:13px}.presets .chip{padding:7px 5px;font-size:12px}.presets .chip strong{font-size:13px}.row{flex-wrap:wrap}.row label{flex-basis:100%!important}main .card:first-child[aria-labelledby=pick]{padding:14px 10px}.card[aria-labelledby=pick] p{margin:7px 0}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Inbox assistant demo</span>
-    <h1>draftdesk</h1>
-    <p class="lede">A reply desk that shows its work. Cited thread summary, tone aware draft, fact check against the source, and nothing moves without a named approver.</p>
-    <div class="badges"><span class="badge">Cited summary</span><span class="badge">Intent and tone</span><span class="badge">Fact and leakage checks</span><span class="badge">Approval queue</span></div>
-  </div>
-</header>
-
-<div class="wrap" style="padding:0 20px">
-  <section class="stats" aria-label="Evaluation results">
-    <div class="stat"><strong>18</strong><span>labeled threads</span></div>
-    <div class="stat"><strong>1.000</strong><span>intent accuracy</span></div>
-    <div class="stat"><strong>1.000</strong><span>draft claim support</span></div>
-    <div class="stat"><strong>0</strong><span>leakage hits</span></div>
-  </section>
-</div>
-
+<header class="mailbar"><h1>✉ DraftDesk</h1><span>Practice inbox · No mail connection</span><a href="#queue-h">Approval queue ↓</a></header>
 <main class="wrap">
   <section class="card" aria-labelledby="pick">
-    <span class="kicker">Try it</span>
-    <h2 id="pick">Pick a thread, pick a tone</h2>
-    <p>Sample data only. The summary, intent, draft, and checks update together. Click a summary point to highlight its exact source line.</p>
+    <h2 id="pick">Inbox <small>3</small></h2>
+    <p>Sample conversations</p>
     <div class="presets" role="group" aria-label="Sample threads">
-      <button class="chip preset" data-preset="vendor" aria-pressed="true">Vendor renewal</button>
-      <button class="chip preset" data-preset="scheduling" aria-pressed="false">Scheduling</button>
-      <button class="chip preset" data-preset="complaint" aria-pressed="false">Complaint</button>
+      <button class="chip preset" data-preset="vendor" aria-pressed="true"><strong>Maya Chen</strong>Vendor renewal</button>
+      <button class="chip preset" data-preset="scheduling" aria-pressed="false"><strong>Daniel Ross</strong>Scheduling</button>
+      <button class="chip preset" data-preset="complaint" aria-pressed="false"><strong>Priya Nair</strong>Complaint</button>
     </div>
-    <div class="tones" role="group" aria-label="Draft tone">
-      <button class="chip tone" data-tone="friendly" aria-pressed="true">Friendly</button>
-      <button class="chip tone" data-tone="formal" aria-pressed="false">Formal</button>
-      <button class="chip tone" data-tone="concise" aria-pressed="false">Concise</button>
-      <button class="chip tone" data-tone="firm" aria-pressed="false">Firm</button>
-    </div>
+
+    <p>Changing threads or tone starts a fresh draft. Select a summary point to highlight the source line.</p>
     <p class="sr" aria-live="polite" id="live"></p>
   </section>
 
   <div class="grid">
     <section class="card" aria-labelledby="thread-h">
       <span class="kicker">Source thread</span>
-      <h2 id="thread-h">What came in</h2>
+      <h2 id="thread-h">Message</h2>
       <div class="thread" id="thread"></div>
       <h2 style="margin-top:24px">Cited summary</h2>
       <div id="summary"></div>
@@ -133,7 +145,13 @@ footer{padding:30px 20px 44px;text-align:center;color:var(--muted)}
 
     <section class="card" aria-labelledby="draft-h">
       <span class="kicker">Draft</span>
-      <h2 id="draft-h">Reply, checked before it queues</h2>
+      <h2 id="draft-h">Compose reply</h2>
+          <div class="tones" role="group" aria-label="Draft tone">
+      <button class="chip tone" data-tone="friendly" aria-pressed="true">Friendly</button>
+      <button class="chip tone" data-tone="formal" aria-pressed="false">Formal</button>
+      <button class="chip tone" data-tone="concise" aria-pressed="false">Concise</button>
+      <button class="chip tone" data-tone="firm" aria-pressed="false">Firm</button>
+    </div>
       <div class="intent"><div><div class="cite">Latest intent</div><strong id="intentName">request</strong></div><div class="meter" aria-hidden="true"><i id="intentBar"></i></div><b id="intentScore">0.92</b></div>
       <p><b id="subject"></b></p>
       <label for="draft"><b>Draft body</b> <span class="cite">Editable. Checks rerun as you type.</span></label>
@@ -148,29 +166,37 @@ footer{padding:30px 20px 44px;text-align:center;color:var(--muted)}
 
   <section class="card" style="margin-top:20px" aria-labelledby="queue-h">
     <span class="kicker">Approval queue</span>
-    <h2 id="queue-h">Nothing sends from here</h2>
-    <p>Queue entry needs clean fact and leakage checks. Dispatch before named approval is blocked and counted. Approval prepares a payload only.</p>
+    <h2 id="queue-h">Approval queue</h2>
+    <p>Queue entry needs clean fact and leakage checks. Dispatch before named approval is blocked and counted. Approval unlocks one local preview.</p>
     <div class="queueitem" id="queueBox">
       <span class="pill" id="queuePill">Not queued</span>
       <p id="queueText">Add the checked draft to the queue to start the approval flow.</p>
       <div class="row">
         <button class="primary" id="enqueue" type="button">Add to approval queue</button>
-        <button class="secondary" id="dispatch" type="button">Try dispatch now</button>
+        <button class="secondary" id="dispatch" type="button">Prepare payload</button>
       </div>
       <div class="row">
         <label for="approver" style="flex:1;min-width:220px"><b>Named approver</b><input type="text" id="approver" placeholder="Type a name to approve" autocomplete="off"></label>
-        <button class="primary" id="approve" type="button" disabled>Approve as named approver</button>
+        <button class="primary" id="approve" type="button" disabled>Approve draft</button>
       </div>
+      <pre hidden id="payload" aria-label="Prepared payload"></pre>
       <p class="cite" id="audit">Blocked dispatch attempts: 0. Audit trail starts when the draft queues.</p>
     </div>
   </section>
 
+  <details class="method"><summary>How the sample works and evaluation results</summary>  <section class="stats" aria-label="Evaluation results">
+    <div class="stat"><strong>18</strong><span>labeled threads</span></div>
+    <div class="stat"><strong>1.000</strong><span>intent accuracy</span></div>
+    <div class="stat"><strong>1.000</strong><span>draft claim support</span></div>
+    <div class="stat"><strong>0</strong><span>leakage hits</span></div>
+  </section>
   <section class="steps" aria-label="How it works">
     <div class="step"><b>1</b><h3>Parse</h3><p>Headers, participants, messages, and source line numbers stay attached to every point.</p></div>
     <div class="step"><b>2</b><h3>Summarize</h3><p>Asks, deadlines, amounts, and open questions carry citations back to the thread.</p></div>
     <div class="step"><b>3</b><h3>Check</h3><p>Amounts, dates, and codes in the draft must appear in the source. Other thread markers block entry.</p></div>
     <div class="step"><b>4</b><h3>Approve</h3><p>A named approver unlocks one payload. The project itself sends nothing.</p></div>
   </section>
+</details>
 </main>
 
 <footer>
@@ -281,28 +307,30 @@ function factsIn(text) {
 }
 function runChecks() {
   const d = DATA[preset];
-  const source = d.lines.join(" ");
+  const source = new Set(factsIn(d.lines.join(" ")));
   const draft = $("draft").value;
-  const unsupported = factsIn(draft).filter(f => !source.includes(f));
-  const supported = factsIn(draft).filter(f => source.includes(f));
+  const unsupported = factsIn(draft).filter(f => !source.has(f));
+  const supported = factsIn(draft).filter(f => source.has(f));
   const leakage = /northwind|bluefin|internal-only/i.test(draft);
   const rows = [];
-  if (unsupported.length) rows.push(["bad", "!", "Fact check flagged", "Unsupported in this thread: " + unsupported.join(", ") + ". Queue entry is blocked until the claim is removed or sourced."]);
+  if (!draft.trim()) rows.push(["bad", "!", "Draft empty", "Write a reply before queueing."]);
+  else if (unsupported.length) rows.push(["bad", "!", "Fact check flagged", "Unsupported in this thread: " + unsupported.join(", ") + ". Queue entry is blocked until the claim is removed or sourced."]);
   else rows.push(["", "✓", "Fact check clean", supported.length ? "Every amount, date, and code in the draft appears in the source thread: " + supported.join(", ") + "." : "No amounts, dates, or codes in the draft need source support."]);
   if (leakage) rows.push(["bad", "!", "Leakage guard blocked", "A private marker from another thread appears in the draft."]);
-  else rows.push(["", "✓", "Leakage guard clean", "No private markers or names from other threads appear in the draft."]);
-  rows.push(["warn", "i", "Human decision stays human", "Fact support is a guardrail, not proof that a reply is complete or wise."]);
+  else rows.push(["", "✓", "Leakage guard clean", "None of the example's three restricted markers were found."]);
+  rows.push(["warn", "i", "Review the wording", "These checks recognize specific patterns. Verify the full reply before approval."]);
   $("checks").innerHTML = rows.map(r =>
     '<div class="check ' + r[0] + '"><span class="dot">' + r[1] + '</span><div><b></b><div class="cite"></div></div></div>').join("");
   [...$("checks").children].forEach((el, i) => {
     el.querySelector("b").textContent = rows[i][2];
     el.querySelector(".cite").textContent = rows[i][3];
   });
-  $("enqueue").disabled = unsupported.length > 0 || leakage || queued;
-  return unsupported.length === 0 && !leakage;
+  $("enqueue").disabled = !draft.trim() || unsupported.length > 0 || leakage || queued;
+  return Boolean(draft.trim()) && unsupported.length === 0 && !leakage;
 }
 function resetQueue(text) {
   queued = false; approvedBy = "";
+  $("payload").hidden = true; $("payload").textContent = ""; $("dispatch").disabled = false; $("approver").disabled = false;
   $("queuePill").textContent = "Not queued"; $("queuePill").className = "pill";
   $("queueText").textContent = text;
   $("approver").value = ""; $("approve").disabled = true;
@@ -326,7 +354,7 @@ $("inject").addEventListener("click", () => {
   if (queued) resetQueue("Draft edited after queueing. Queue it again after checks.");
   runChecks();
 });
-$("resetDraft").addEventListener("click", () => { $("draft").value = OPENERS[tone](DATA[preset]); runChecks(); });
+$("resetDraft").addEventListener("click", () => { resetQueue("Draft restored. Queue it again after checking."); $("draft").value = OPENERS[tone](DATA[preset]); runChecks(); });
 $("enqueue").addEventListener("click", () => {
   if (!runChecks()) return;
   queued = true;
@@ -338,6 +366,7 @@ $("enqueue").addEventListener("click", () => {
 $("approver").addEventListener("input", () => { $("approve").disabled = !(queued && $("approver").value.trim().length > 1 && !approvedBy); });
 $("approve").addEventListener("click", () => {
   approvedBy = $("approver").value.trim();
+  $("approver").disabled = true;
   $("queuePill").textContent = "Approved"; $("queuePill").className = "pill ok";
   $("queueText").textContent = "Approved by " + approvedBy + ". One payload can now be prepared. Nothing has been sent.";
   $("approve").disabled = true;
@@ -351,6 +380,9 @@ $("dispatch").addEventListener("click", () => {
     $("audit").textContent = "Blocked dispatch attempts: " + blocked + ". Nothing sent.";
     return;
   }
+  $("dispatch").disabled = true;
+  $("payload").textContent = JSON.stringify({recipient:DATA[preset].sender,subject:DATA[preset].subject,body:$("draft").value,approvedBy},null,2);
+  $("payload").hidden = false;
   $("queuePill").textContent = "Payload prepared"; $("queuePill").className = "pill ok";
   $("queueText").textContent = "Payload prepared after named approval by " + approvedBy + ". Payload only. Nothing sent.";
   $("audit").textContent = "Payload prepared for " + approvedBy + ". Blocked attempts before approval: " + blocked + ". Send decision stays outside this project.";
