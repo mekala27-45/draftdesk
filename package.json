@@ -1,0 +1,1 @@
+{"description":"Inbox assistant in TypeScript with thread summaries, intent and tone controls, fact checked drafts, leakage guards, and an approval queue.","engines":{"node":">=22"},"license":"MIT","name":"draftdesk","scripts":{"demo":"node src/cli.ts demo","eval":"node src/cli.ts eval","test":"node --test"},"type":"module","version":"0.1.0"}
