@@ -2,6 +2,8 @@
 
 Inbox assistant in TypeScript for drafting replies with thread summaries, intent classes, tone controls, fact checks against the source thread, cross thread leakage guards, and a named approval queue.
 
+Live demo: https://mekala27-45.github.io/draftdesk/
+
 The core is deterministic and offline. A model adapter interface is included for a future drafting backend, and every adapter draft must pass citation, fact, and leakage validation before it can enter the queue. Nothing is sent by this project. Approval prepares a payload only.
 
 ## Run
