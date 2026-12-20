@@ -1,0 +1,8 @@
+Thread: planning-session
+Subject: Planning session time
+Owner: Ajay Mekala <ajay@example.com>
+Participants: Ajay Mekala <ajay@example.com>, Daniel Ross <daniel@example.com>
+---
+From: Daniel Ross <daniel@example.com>
+Date: 2026-12-18
+Can we schedule a meeting on Tuesday and check calendar availability? A 30 minute time slot in the morning works for the planning review.

@@ -1,0 +1,8 @@
+Thread: vendor-renewal
+Subject: Vendor renewal timeline
+Owner: Ajay Mekala <ajay@example.com>
+Participants: Ajay Mekala <ajay@example.com>, Maya Chen <maya@example.com>
+---
+From: Maya Chen <maya@example.com>
+Date: 2026-12-18
+Hi Ajay, please send the renewal summary by 2026-12-22. The amount in the quote is $4,800. Could you confirm the owner for the security review?
